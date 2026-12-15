@@ -1,4 +1,5 @@
 import os
+from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Request
@@ -12,10 +13,13 @@ from .database import Base, engine, get_db
 from .models import Patient
 from .schemas import PatientInput, PatientOutput
 
-# Load the frontend origins before configuring CORS.
+# Load the frontend origin before configuring CORS.
 load_dotenv()
-frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
-allowed_origins = list(dict.fromkeys([frontend_url, "http://localhost:5173"]))
+frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173").strip()
+parsed_frontend = urlsplit(frontend_url)
+frontend_origin = f"{parsed_frontend.scheme}://{parsed_frontend.netloc}" if parsed_frontend.scheme and parsed_frontend.netloc else "http://localhost:5173"
+allowed_origins = list(dict.fromkeys([frontend_origin, "http://localhost:5173"]))
+
 
 app = FastAPI()
 app.add_middleware(
