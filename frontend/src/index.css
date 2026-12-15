@@ -1,0 +1,448 @@
+:root {
+  --primary: #1976a3;
+  --primary-dark: #125879;
+  --teal: #16827c;
+  --background: #f3f6f8;
+  --card: #ffffff;
+  --text: #263746;
+  --muted: #657785;
+  --border: #dce6ec;
+  --red: #c83d4d;
+  --red-dark: #a92e3c;
+  --green-bg: #dff3e8;
+  --green-text: #26724d;
+  --grey-bg: #e9edf0;
+  --grey-text: #5d6870;
+  --shadow: 0 4px 16px rgba(38, 55, 70, 0.08);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--background);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 40px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.app-container {
+  width: min(1400px, calc(100% - 48px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--teal);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #1f5f78;
+}
+
+.add-button,
+.form-actions button[type="submit"] {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  color: white;
+  background: var(--primary);
+}
+
+.add-button:hover,
+.form-actions button[type="submit"]:hover {
+  background: var(--primary-dark);
+}
+
+.api-error,
+.form-error-top {
+  margin: 12px 0;
+  border: 1px solid #efb9c0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--red-dark);
+  background: #fff0f2;
+}
+
+.loading {
+  color: var(--muted);
+  margin: 8px 0;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(150px, 1fr)) auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.filters input,
+.filters select,
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 11px;
+  color: var(--text);
+  background: white;
+}
+
+.filters input:focus,
+.filters select:focus,
+.form-field input:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(25, 118, 163, 0.15);
+}
+
+.clear-button,
+.form-actions button,
+.edit-button,
+.discharge-button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--text);
+  background: white;
+}
+
+.clear-button:hover,
+.edit-button:hover,
+.form-actions button:hover {
+  border-color: #91afc2;
+  background: #f4f8fa;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.patient-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1050px;
+}
+
+.patient-table th,
+.patient-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.patient-table th {
+  color: #4d6878;
+  background: #edf4f7;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+}
+
+.patient-table tbody tr:hover {
+  background: #f8fbfc;
+}
+
+.status-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-admitted {
+  color: var(--green-text);
+  background: var(--green-bg);
+}
+
+.status-discharged {
+  color: var(--grey-text);
+  background: var(--grey-bg);
+}
+
+.action-cell {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.edit-button {
+  color: var(--primary-dark);
+}
+
+.delete-button {
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: white;
+  background: var(--red);
+}
+
+.delete-button:hover {
+  background: var(--red-dark);
+}
+
+.discharge-button {
+  color: var(--teal);
+  border-color: #9acbc7;
+}
+
+.no-patients {
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.modal-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 43, 54, 0.48);
+}
+
+.modal-dialog {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 24px;
+  background: var(--card);
+  box-shadow: 0 16px 40px rgba(22, 44, 56, 0.22);
+}
+
+.modal-dialog h2 {
+  margin: 0 0 18px;
+  color: #1f5f78;
+}
+
+.modal-dialog form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-weight: 650;
+  color: #415765;
+}
+
+.field-error {
+  color: var(--red);
+  font-size: 13px;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.confirm-dialog {
+  width: min(440px, 100%);
+}
+
+.confirm-dialog > p {
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+@media (min-width: 640px) and (max-width: 1024px) {
+  .app-container {
+    width: calc(100% - 32px);
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .patient-table {
+    min-width: 1050px;
+  }
+}
+
+@media (max-width: 639px) {
+  .app-container {
+    width: calc(100% - 24px);
+    padding-bottom: 24px;
+  }
+
+  .app-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    margin: 12px 0;
+    padding: 16px;
+  }
+
+  .app-header h1 {
+    font-size: 20px;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .filters input,
+  .filters select,
+  .clear-button {
+    width: 100%;
+  }
+
+  .table-wrapper {
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .patient-table,
+  .patient-table tbody,
+  .patient-table tr,
+  .patient-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .patient-table {
+    min-width: 0;
+  }
+
+  .patient-table thead {
+    display: none;
+  }
+
+  .patient-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .patient-table tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+
+  .patient-table td {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 0;
+    white-space: normal;
+  }
+
+  .patient-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .action-cell {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .action-cell button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .modal-overlay {
+    align-items: flex-start;
+    padding: 8px;
+  }
+
+  .modal-dialog {
+    width: 100%;
+    max-height: calc(100vh - 16px);
+    margin-top: 8px;
+    padding: 16px;
+  }
+
+  .modal-dialog form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
